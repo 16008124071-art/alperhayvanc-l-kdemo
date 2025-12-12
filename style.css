@@ -1,0 +1,533 @@
+/* Genel Stil ve Renkler */
+:root {
+    --primary-color: #8B4513; /* Koyu Kahverengi */
+    --accent-color: #CC3333; /* Kırmızı (CTA Butonları ve Başlık) */
+    --text-color: #333;
+    --light-bg: #F5F5DC; /* Krem Tonu */
+    --dark-bg: #444; 
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-bg);
+}
+
+section, footer {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+/* BÖLÜM 0: SABİT NAVİGASYON */
+.main-nav {
+    background-color: var(--dark-bg);
+    position: sticky; 
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-text {
+    font-family: 'Merriweather', serif;
+    font-size: 1.8em; 
+    font-weight: 700;
+    color: var(--accent-color); 
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    font-size: 1em;
+    padding: 5px 0;
+    transition: color 0.3s;
+    position: relative;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* BÖLÜM 1: HERO SECTION */
+/* BÖLÜM 1: HERO SECTION */
+.hero {
+    /* DOSYA YOLU GÜNCELLENDİ: images/arkaplan.jpg olarak ayarlandı. */
+    background: url('images/arkaplan.jpg') no-repeat center center/cover; 
+    color: white;
+    padding: 100px 20px; 
+    min-height: 40vh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero::before {
+    /* Bu, yazının foto üzerinde okunabilmesi için karartma katmanıdır. */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-content h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 3.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 5px;
+    font-size: 1.2em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    text-transform: uppercase;
+    border: 2px solid white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+}
+
+.cta-button:hover {
+    background-color: #B52C2C;
+    transform: translateY(-3px);
+}
+
+.secondary-cta {
+    background-color: var(--primary-color);
+    margin-top: 20px;
+}
+
+.secondary-cta:hover {
+    background-color: #69330C;
+}
+
+/* BÖLÜM 1.5: HIZLI NAVİGASYON KUTUCUKLARI */
+.quick-nav-section {
+    padding: 20px 5%;
+    background-color: white; 
+    margin-top: 0; /* Sıfırladık */
+    position: relative;
+    z-index: 5;
+}
+.quick-nav-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+}
+
+.nav-box {
+    display: block;
+    padding: 20px;
+    background-color: var(--light-bg);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: background-color 0.3s, transform 0.3s;
+    text-decoration: none;
+    color: var(--text-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer; /* Tıklanabilir olduğunu belli eder */
+    user-select: none;
+}
+
+.nav-box:hover {
+    background-color: #eee;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.nav-box.active {
+    background-color: var(--accent-color); 
+    color: white;
+    transform: translateY(-5px);
+}
+
+.nav-box.active i, .nav-box.active h3 {
+    color: white !important;
+}
+
+.nav-box i {
+    font-size: 2.5em;
+    color: var(--accent-color); 
+    margin-bottom: 10px;
+}
+
+.nav-box h3 {
+    margin: 5px 0 0 0;
+    font-size: 1.1em;
+    color: var(--primary-color);
+}
+
+/* BÖLÜM 1.6: AÇILIR İÇERİKLERİN KAPSAYICISI (Yeni Eklendi) */
+.toggle-content-area {
+    padding: 0 5%; 
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.toggle-content-box {
+    display: none; 
+    padding: 40px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: none; 
+    border-radius: 0 0 8px 8px; 
+    text-align: left;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-content-box h3 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* İçerik Stilleri - (Hizmetler, Tesisler, Sevkiyat, Referans) */
+.services-content, .tesisler-grid, .reference-grid, .shipment-content {
+    max-width: 100%;
+    margin: 0;
+}
+
+.services-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.service-details { flex: 2; }
+.service-icon-box { 
+    flex: 1; 
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: var(--light-bg);
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.service-list li {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: var(--text-color);
+}
+
+.service-list i {
+    color: #25D366; 
+    margin-right: 10px;
+}
+
+.large-icon {
+    font-size: 5em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.saglik-guvence {
+    font-style: italic;
+    color: var(--accent-color);
+    border-left: 3px solid var(--accent-color);
+    padding-left: 10px;
+    margin-top: 20px;
+}
+
+/* Tesisler Özel Stilleri */
+.tesisler-grid {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    text-align: left;
+}
+.tesisler-text { flex: 2; }
+.tesisler-media {
+    flex: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 20px;
+    background-color: var(--light-bg);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.tesis-img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-top: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.tesisler-video {
+    margin-top: 15px;
+}
+
+/* Referanslar Özel Stilleri */
+.reference-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.reference-card {
+    background-color: var(--light-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s;
+}
+
+.reference-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.reference-card i {
+    font-size: 3em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.reference-card h4 {
+    margin: 5px 0;
+    color: var(--accent-color);
+}
+
+/* Sevkiyat Özel Stilleri */
+.shipment-content {
+    margin-top: 40px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    text-align: left;
+}
+
+.shipment-text { flex: 1; }
+
+.shipment-images-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.shipment-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* BÖLÜM 3: GALERİ SLIDER */
+.gallery-slider-section {
+    background-color: white;
+}
+
+.slider-container {
+    position: relative;
+    max-width: 900px;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.slider-wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slider-image {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.slider-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(var(--primary-color), 0.7);
+    color: white;
+    border: none;
+    padding: 15px 10px;
+    cursor: pointer;
+    z-index: 20;
+    transition: background-color 0.3s;
+}
+
+.slider-button.prev { left: 0; border-radius: 0 5px 5px 0; }
+/* YENİ BÖLÜM: KALICI HAKKIMIZDA YAZISI STİLİ */
+.about-us-static {
+    background-color: white;
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.about-us-static h2 {
+    font-family: 'Merriweather', serif;
+    color: var(--primary-color);
+    font-size: 2.2em;
+    margin-bottom: 30px;
+}
+
+.about-content-box {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.about-content-box p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    line-height: 1.7;
+}
+
+.about-content-box strong {
+    color: var(--accent-color);
+}
+/* Tesisler Bölümünün Ana Yapısı */
+.tesislerimiz-bolumu {
+    padding: 40px 20px;
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+/* İçeriği Yan Yana Getiren Flexbox Yapısı */
+.tesis-icerik {
+    display: flex;
+    gap: 30px; 
+    align-items: flex-start; 
+}
+
+/* Açıklama Alanının Stili */
+.tesis-aciklama {
+    flex: 1; 
+    min-width: 300px;
+}
+
+/* KAYDIRMALI GALERİ STİLLERİ */
+.kaydirmali-galeri {
+    flex: 2; 
+    white-space: nowrap; 
+    overflow-x: scroll; /* YATAY KAYDIRMA ÇUBUĞU */
+    padding-bottom: 10px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+}
+
+/* Galeri İçindeki Resimlerin Stili */
+.kaydirmali-galeri img {
+    height: 100px; 
+    width: auto; 
+    margin-right: 10px; 
+    object-fit: cover; 
+    display: inline-block; 
+    border-radius: 4px; 
+}
+
+/* Mobil Uyum (768px'den küçük ekranlar için) */
+@media (max-width: 280px) {
+    .tesis-icerik {
+        flex-direction: column; 
+        gap: 20px;
+    }
+    
+    .kaydirmali-galeri {
+        width: 75%;
+        margin-top: 15px;
+    }
+    
+    .kaydirmali-galeri img {
+        height: 200px; 
+    }
+}
+/* BÖLÜM 3: GALERİ SLIDER BUTON STİLLERİ (Bunlar ZORUNLUDUR) */
+
+.slider-container {
+    position: relative;
+    max-width: 900px; /* Slider'ın genişliği */
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.slider-wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slider-image {
+    width: 100%;
+    height: 650px; /* Fotoğrafların yüksekliği */
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.slider-button {
+    position: absolute; /* Butonların konumunu belirlemek için */
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(var(--primary-color), 0.7);
+    color: white;
+    border: none;
+    padding: 15px 10px;
+    cursor: pointer;
+    z-index: 20; /* Butonların fotoğrafın üzerinde görünmesini sağlar */
+    transition: background-color 0.3s;
+}
+
+.slider-button.prev { left: 0; border-radius: 0 5px 5px 0; }
+.slider-button.next { right: 0; border-radius: 5px 0 0 5px; }
+.slider-button:hover { background: var(--accent-color); }
